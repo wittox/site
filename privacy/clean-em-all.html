@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy — Clean 'Em All</title>
-<meta name="description" content="How Clean 'Em All handles your photos, videos and contacts: on the phone only, with no internet permission.">
+<meta name="description" content="How Clean &#x27;Em All handles your photos, videos and contacts on Android and iPhone: on the phone only, never connected to the internet.">
 <meta name="theme-color" content="#FAF8EF">
 <link rel="canonical" href="https://theyellowapps.com/privacy/clean-em-all.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://theyellowapps.com/privacy/clean-em-all.html">
 <meta property="og:title" content="Privacy policy — Clean 'Em All">
-<meta property="og:description" content="How Clean 'Em All handles your photos, videos and contacts: on the phone only, with no internet permission.">
+<meta property="og:description" content="How Clean &#x27;Em All handles your photos, videos and contacts on Android and iPhone: on the phone only, never connected to the internet.">
 <meta property="og:image" content="https://theyellowapps.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:site_name" content="The Yellow Apps">
@@ -47,7 +47,8 @@
 <p class="crumb mono"><a href="/">The Yellow Apps</a> / <a href="/privacy/">Privacy</a> / Clean 'Em All</p>
 <h1 class="display h2">Clean 'Em All<br><span class="hl">privacy policy</span></h1>
 <div class="pol-meta">
-<span class="pill mono">Last updated · 17 October 2026</span>
+<span class="pill mono">Last updated · 28 December 2026</span>
+<span class="pill mono">Android · iPhone</span>
 <a class="pill mono" href="#en">English</a>
 <a class="pill mono" href="#it" hreflang="it">Italiano</a>
 </div>
@@ -59,52 +60,73 @@
 <p class="eyebrow mono"><span class="dot"></span>English</p>
 <div class="pol-tldr rv">
 <p class="pol-k mono">The short version</p>
-<p class="pol-big">Clean 'Em All has no internet permission. Your photos, videos and contacts are read and changed on your phone, and nothing ever leaves it.</p>
+<p class="pol-big">Clean 'Em All never connects to the internet, on Android or on iPhone. Your photos, videos and contacts are read and changed on your phone, and nothing ever leaves it.</p>
 </div>
 <div class="rows">
 <div class="row rv">
+<h3>Where this applies</h3>
+<div class="pol-body">
+<p>This policy covers Clean 'Em All on Android, from Google Play, and on iPhone, from the App Store. Where the two versions differ, it says so.</p>
+</div>
+</div>
+<div class="row rv">
 <h3>What the app does</h3>
 <div class="pol-body">
-<p>Clean 'Em All finds duplicate and near-identical photos and duplicate contacts, and helps you remove or merge them. All of that work happens on your phone.</p>
-</div>
-</div>
-<div class="row rv">
-<h3>Photos and videos</h3>
-<div class="pol-body">
-<p>To find duplicates, the app reads your photo and video library and works out a small fingerprint of each picture. Those fingerprints are kept in a database on your phone, so the next scan only has to look at new or changed pictures.</p>
-<p>When you delete something, the app hands it to Android's own trash and Android asks you to confirm. Items in the trash stay recoverable for 30 days, as Android decides, and nothing is ever deleted without that confirmation.</p>
-</div>
-</div>
-<div class="row rv">
-<h3>Contacts</h3>
-<div class="pol-body">
-<p>The app reads your contacts to find entries with the same phone number, email address or name. Merging links duplicate entries together the same way Android's own merge does, so it can be undone with “Separate”, and contacts synced from an account keep their data.</p>
-<p>Before any change to several contacts at once, the app saves a backup file (.vcf) in your phone's Downloads folder. That file stays on your phone. It is yours to keep or delete, and it is not removed when you uninstall the app.</p>
+<p>Clean 'Em All finds duplicate and similar photos, screenshots and videos, blurred and accidental shots, duplicate contacts and phone numbers saved without the country prefix, and helps you remove, compress or merge them. It can also find photos from a description you type, such as “buildings” or “receipts”. All of that work happens on your phone.</p>
 </div>
 </div>
 <div class="row rv">
 <h3>No internet</h3>
 <div class="pol-body">
-<p>The app does not declare Android's internet permission, so the system does not let it connect to anything. There is no server, no upload, no analytics, no advertising and no crash reporting.</p>
+<p>Nothing ever leaves your phone. There is no server, no upload, no account, no analytics, no advertising and no crash reporting inside the app.</p>
+<p>On Android the app does not even declare the internet permission, so the system does not let it connect to anything. On iPhone the app makes no network connections, and it does not download photos stored only in iCloud: those are compared using the preview already on the phone.</p>
+</div>
+</div>
+<div class="row rv">
+<h3>Photos, videos and the AI search</h3>
+<div class="pol-body">
+<p>To find duplicates, the app reads your photo and video library and works out a small fingerprint of each picture. For the search by description, an image-recognition model built into the phone (Google ML Kit, bundled in the app, on Android; Apple's Vision framework on iPhone) labels what each photo shows. Fingerprints and labels are kept in a database on your phone, so the next scan only looks at new or changed pictures.</p>
+<p>When you delete something, the app hands it to the system and the system asks you to confirm. On Android it goes to Android's trash; on iPhone to the Recently Deleted album. Either way it stays recoverable for 30 days, and nothing is deleted without that confirmation. On iPhone, if iCloud Photos is on, a deleted photo disappears from your other devices too, and from a Shared Library for the other people in it: the app warns you before.</p>
+</div>
+</div>
+<div class="row rv">
+<h3>Compression</h3>
+<div class="pol-body">
+<p>When you compress photos or videos, the app makes a smaller copy on the phone that keeps the date, the location and the other details of the original, then asks the system to move the originals to the trash. If you decline, the copies are removed and nothing changes.</p>
+</div>
+</div>
+<div class="row rv">
+<h3>Contacts</h3>
+<div class="pol-body">
+<p>The app reads your contacts to find entries with the same phone number, email address or name, contacts with no number or email, and numbers saved without the country prefix.</p>
+<p>On Android, merging links duplicates together the same way Android's own merge does, so nothing is deleted and “Separate” undoes it. On iPhone there is no such link: the contact that stays receives all the details of the others, which are then deleted, only within the same account. A full copy of those contacts is kept on the phone so that “Separate” can bring them back, and contacts that may hold notes are never deleted.</p>
+<p>Before changes to your contacts, the app saves a backup file (.vcf) on your phone: in the Download folder on Android, in the app's folder in the Files app on iPhone. The file stays yours to keep or delete.</p>
 </div>
 </div>
 <div class="row rv">
 <h3>Data we collect</h3>
 <div class="pol-body">
-<p>None. There is no account, and no identifier, usage data or diagnostics are collected. Fingerprints and settings live only on your phone and are deleted when you uninstall the app.</p>
+<p>None. There is no account, and the app collects no identifiers, usage data or diagnostics. Fingerprints, labels, backups and settings live only on your phone and are deleted when you uninstall the app (backup files you saved elsewhere stay where they are).</p>
+<p>Separately from the app, Google and Apple can share crash reports and anonymous usage statistics with developers if you have allowed it in your phone's settings.</p>
 </div>
 </div>
 <div class="row rv">
 <h3>Permissions</h3>
 <div class="pol-body">
-<p>Photos and videos (on Android 12 and older, storage), to find and remove duplicates. Contacts, read and write, to find and merge duplicates. Each permission is asked for only when you open the section that needs it, never at launch.</p>
-<p>On Android 14, if you allow access to only some photos, the app explains why cleaning the library needs access to all of it. You can withdraw any permission from Android's settings at any time.</p>
+<p>Photos and videos (on Android 12 and older, storage), to find, compress and remove duplicates. Contacts, to find and merge duplicates and tidy numbers. Notifications, only if you switch on the monthly reminder. Each permission is asked for only when you open the part that needs it, never at launch.</p>
+<p>If you allow access to only some photos or contacts, the app explains what it can and cannot clean that way. You can withdraw any permission from your phone's settings at any time.</p>
 </div>
 </div>
 <div class="row rv">
 <h3>Price</h3>
 <div class="pol-body">
 <p>The app is free, with no purchases and no subscription, so it never handles payment information.</p>
+</div>
+</div>
+<div class="row rv">
+<h3>Your rights</h3>
+<div class="pol-body">
+<p>The app sends nothing to The Yellow Apps, so there is no data about you to ask for. If you write to us, you can ask to access or delete what you sent: <a href="mailto:help@theyellowapps.com">help@theyellowapps.com</a>. You can also complain to the Italian data protection authority, the <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
 </div>
 </div>
 <div class="row rv">
@@ -131,55 +153,76 @@
 
 <section class="pol-lang" id="it" lang="it">
 <div class="wrap">
-<p class="eyebrow mono"><span class="dot"></span>Italiano · aggiornata il 17 ottobre 2026</p>
+<p class="eyebrow mono"><span class="dot"></span>Italiano · aggiornata il 28 dicembre 2026</p>
 <div class="pol-tldr rv">
 <p class="pol-k mono">In breve</p>
-<p class="pol-big">Clean 'Em All non ha il permesso di accedere a internet. Foto, video e contatti vengono letti e modificati sul telefono, e niente ne esce mai.</p>
+<p class="pol-big">Clean 'Em All non si collega mai a internet, né su Android né su iPhone. Foto, video e contatti vengono letti e modificati sul telefono, e nulla ne esce mai.</p>
 </div>
 <div class="rows">
 <div class="row rv">
+<h3>Dove vale</h3>
+<div class="pol-body">
+<p>Questa informativa riguarda Clean 'Em All su Android, da Google Play, e su iPhone, dall'App Store. Dove le due versioni sono diverse, è indicato.</p>
+</div>
+</div>
+<div class="row rv">
 <h3>Cosa fa l'app</h3>
 <div class="pol-body">
-<p>Clean 'Em All trova le foto doppie o quasi identiche e i contatti doppi, e ti aiuta a eliminarli o unirli. Tutto il lavoro avviene sul telefono.</p>
-</div>
-</div>
-<div class="row rv">
-<h3>Foto e video</h3>
-<div class="pol-body">
-<p>Per trovare i doppioni, l'app legge la galleria e calcola una piccola impronta di ogni immagine. Le impronte restano in un database sul telefono, così alla scansione successiva guarda solo le foto nuove o modificate.</p>
-<p>Quando elimini qualcosa, l'app lo passa al cestino di Android e Android ti chiede conferma. Gli elementi nel cestino restano recuperabili per 30 giorni, come stabilisce Android, e nulla viene eliminato senza quella conferma.</p>
-</div>
-</div>
-<div class="row rv">
-<h3>Contatti</h3>
-<div class="pol-body">
-<p>L'app legge i contatti per trovare quelli con lo stesso numero, la stessa email o lo stesso nome. L'unione collega tra loro i doppioni come fa l'unione di Android, quindi si può annullare con “Separa”, e i contatti sincronizzati con un account non perdono dati.</p>
-<p>Prima di ogni modifica su più contatti insieme, l'app salva un file di backup (.vcf) nella cartella Download del telefono. Il file resta sul telefono: puoi tenerlo o cancellarlo, e non viene rimosso quando disinstalli l'app.</p>
+<p>Clean 'Em All trova foto, screenshot e video doppi o simili, foto sfocate e scattate per sbaglio, contatti doppi e numeri salvati senza prefisso internazionale, e ti aiuta a eliminarli, comprimerli o unirli. Può anche trovare le foto a partire da una descrizione che scrivi, come “palazzi” o “scontrini”. Tutto questo avviene sul telefono.</p>
 </div>
 </div>
 <div class="row rv">
 <h3>Niente internet</h3>
 <div class="pol-body">
-<p>L'app non dichiara il permesso internet di Android, quindi il sistema non le permette di collegarsi a nulla. Nessun server, nessun caricamento, nessuna analisi d'uso, nessuna pubblicità, nessun invio di rapporti sugli arresti anomali.</p>
+<p>Niente esce mai dal telefono. Nessun server, nessun caricamento, nessun account, nessuna analisi d'uso, nessuna pubblicità e nessun invio di rapporti sugli arresti anomali dall'app.</p>
+<p>Su Android l'app non dichiara nemmeno il permesso internet, quindi il sistema non le permette di collegarsi a nulla. Su iPhone l'app non fa nessuna connessione e non scarica le foto che stanno solo su iCloud: quelle vengono confrontate usando l'anteprima già presente sul telefono.</p>
+</div>
+</div>
+<div class="row rv">
+<h3>Foto, video e ricerca con l'AI</h3>
+<div class="pol-body">
+<p>Per trovare i doppioni, l'app legge la galleria e calcola una piccola impronta di ogni immagine. Per la ricerca per descrizione, un modello di riconoscimento delle immagini che gira sul telefono (Google ML Kit, incluso nell'app, su Android; il framework Vision di Apple su iPhone) assegna a ogni foto delle etichette su ciò che mostra. Impronte ed etichette restano in un database sul telefono, così alla scansione successiva l'app guarda solo le foto nuove o modificate.</p>
+<p>Quando elimini qualcosa, l'app lo passa al sistema e il sistema ti chiede conferma. Su Android finisce nel cestino di Android; su iPhone nell'album Eliminati di recente. In entrambi i casi resta recuperabile per 30 giorni, e nulla viene eliminato senza quella conferma. Su iPhone, se Foto di iCloud è attivo, una foto eliminata sparisce anche dagli altri tuoi dispositivi e, da una Libreria condivisa, anche per le altre persone: l'app te lo dice prima.</p>
+</div>
+</div>
+<div class="row rv">
+<h3>Compressione</h3>
+<div class="pol-body">
+<p>Quando comprimi foto o video, l'app crea sul telefono una copia più leggera che mantiene data, posizione e gli altri dettagli dell'originale, poi chiede al sistema di spostare gli originali nel cestino. Se rifiuti, le copie vengono rimosse e non cambia nulla.</p>
+</div>
+</div>
+<div class="row rv">
+<h3>Contatti</h3>
+<div class="pol-body">
+<p>L'app legge i contatti per trovare quelli con lo stesso numero, la stessa email o lo stesso nome, quelli senza numero né email e i numeri salvati senza prefisso internazionale.</p>
+<p>Su Android l'unione collega i doppioni come fa l'unione di Android, quindi non si cancella nulla e “Separa” la annulla. Su iPhone questo collegamento non esiste: il contatto che resta riceve tutti i dati degli altri, che poi vengono eliminati, solo all'interno dello stesso account. Una copia completa di quei contatti resta sul telefono perché “Separa” possa ricrearli, e i contatti che potrebbero avere delle note non vengono mai eliminati.</p>
+<p>Prima delle modifiche ai contatti, l'app salva un file di backup (.vcf) sul telefono: nella cartella Download su Android, nella cartella dell'app nell'app File su iPhone. Il file resta tuo: puoi tenerlo o cancellarlo.</p>
 </div>
 </div>
 <div class="row rv">
 <h3>Dati raccolti</h3>
 <div class="pol-body">
-<p>Nessuno. Non c'è un account e non vengono raccolti identificativi, dati d'uso o diagnostica. Impronte e impostazioni restano solo sul telefono e vengono cancellate quando disinstalli l'app.</p>
+<p>Nessuno. Non c'è un account e l'app non raccoglie identificativi, dati d'uso o diagnostica. Impronte, etichette, backup e impostazioni restano solo sul telefono e vengono cancellati quando disinstalli l'app (i file di backup salvati altrove restano dove sono).</p>
+<p>Indipendentemente dall'app, Google e Apple possono condividere con gli sviluppatori rapporti sugli arresti anomali e statistiche d'uso anonime, se lo hai permesso nelle impostazioni del telefono.</p>
 </div>
 </div>
 <div class="row rv">
 <h3>Permessi</h3>
 <div class="pol-body">
-<p>Foto e video (su Android 12 e precedenti, memoria), per trovare ed eliminare i doppioni. Contatti, lettura e scrittura, per trovare e unire i doppioni. Ogni permesso viene chiesto solo quando apri la sezione che lo usa, mai all'avvio.</p>
-<p>Su Android 14, se concedi l'accesso solo ad alcune foto, l'app spiega perché per pulire la galleria serve l'accesso completo. Puoi revocare qualsiasi permesso dalle impostazioni di Android in qualunque momento.</p>
+<p>Foto e video (su Android 12 e precedenti, memoria), per trovare, comprimere ed eliminare i doppioni. Contatti, per trovare e unire i doppioni e sistemare i numeri. Notifiche, solo se attivi il promemoria mensile. Ogni permesso viene chiesto solo quando apri la parte che lo usa, mai all'avvio.</p>
+<p>Se concedi l'accesso solo ad alcune foto o ad alcuni contatti, l'app spiega cosa può e non può pulire in quel modo. Puoi revocare qualsiasi permesso dalle impostazioni del telefono in qualunque momento.</p>
 </div>
 </div>
 <div class="row rv">
 <h3>Prezzo</h3>
 <div class="pol-body">
 <p>L'app è gratuita, senza acquisti né abbonamenti, quindi non tratta mai dati di pagamento.</p>
+</div>
+</div>
+<div class="row rv">
+<h3>I tuoi diritti</h3>
+<div class="pol-body">
+<p>L'app non invia nulla a The Yellow Apps, quindi non ci sono tuoi dati da richiedere. Se ci scrivi, puoi chiedere di accedere a ciò che hai inviato o di cancellarlo: <a href="mailto:help@theyellowapps.com">help@theyellowapps.com</a>. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
 </div>
 </div>
 <div class="row rv">
@@ -210,6 +253,7 @@
 <nav aria-label="Footer">
 <a href="/">All apps</a>
 <a href="clean-em-all.html">Clean 'Em All privacy</a>
+<a href="greet-em-all.html">Greet 'Em All privacy</a>
 <a href="convert-em-all.html">Convert 'Em All privacy</a>
 <a href="podcast-em-all.html">Podcast 'Em All privacy</a>
 <a href="/privacy/website.html">Website privacy</a>
