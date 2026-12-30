@@ -128,7 +128,7 @@ Google Play developer page: https://play.google.com/store/apps/dev?id=5333545298
 ### Animal Town
 - Page: https://theyellowapps.com/animal-town.html
 - Privacy policy: https://theyellowapps.com/privacy/animal-town.html
-- Status: coming to the App Store (December 2026); also playable in a browser at https://wittox.github.io/animal-town/
+- Status: coming to the App Store (December 2026); also playable in a browser at https://theyellowapps.com/play/animal-town/
 - Platform: iPhone and iPad, iOS 16.4 and newer, landscape
 - What it is: a dollhouse game for children in a pastel town. Create a character, decorate houses room by room, adopt a pet (cat, dog, bunny, fox, frog or bear), visit the shops and the park; day and night, seasons and weather; secret rooms in every house. No points, timers or game over. 56 languages.
 - Price: free, with four optional one-time in-app purchases (the district EUR 2.99; treehouse, windmill and lighthouse EUR 0.99 each), Family Sharing on, a question for grown-ups before every purchase.
@@ -137,7 +137,7 @@ Google Play developer page: https://play.google.com/store/apps/dev?id=5333545298
 ### Ruggine
 - Page: https://theyellowapps.com/ruggine.html
 - Privacy policy: https://theyellowapps.com/privacy/ruggine.html
-- Status: playable in a browser on phone and PC at https://wittox.github.io/Mad_max_game/; iPhone app coming to the App Store (iOS 16.4 and newer)
+- Status: playable in a browser on phone and PC at https://theyellowapps.com/play/ruggine/; iPhone app coming to the App Store (iOS 16.4 and newer)
 - What it is: a 3D driving game in a 4 x 4 km desert that used to be sea. Eight vehicles built from scrap, each with its own weapon; sea beasts (giant hermit crabs, sea fleas, sand moray eels and "the Mother") that fear fire; Explore mode with 11 places and 24 short levels. 20 languages.
 - Price: free, no purchases.
 - IMPORTANT: no account, no ads, no analytics, no data collected.
