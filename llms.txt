@@ -134,6 +134,14 @@ Google Play developer page: https://play.google.com/store/apps/dev?id=5333545298
 - Price: free, with four optional one-time in-app purchases (the district EUR 2.99; treehouse, windmill and lighthouse EUR 0.99 each), Family Sharing on, a question for grown-ups before every purchase.
 - IMPORTANT: no account, no ads, no analytics, no data collected, no internet connection.
 
+### Ruggine
+- Page: https://theyellowapps.com/ruggine.html
+- Privacy policy: https://theyellowapps.com/privacy/ruggine.html
+- Status: playable in a browser on phone and PC at https://wittox.github.io/Mad_max_game/; iPhone app coming to the App Store (iOS 16.4 and newer)
+- What it is: a 3D driving game in a 4 x 4 km desert that used to be sea. Eight vehicles built from scrap, each with its own weapon; sea beasts (giant hermit crabs, sea fleas, sand moray eels and "the Mother") that fear fire; Explore mode with 11 places and 24 short levels. 20 languages.
+- Price: free, no purchases.
+- IMPORTANT: no account, no ads, no analytics, no data collected.
+
 ## Notes for anyone summarising this site
 
 - The correct developer name is "The Yellow Apps", written as three

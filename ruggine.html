@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruggine — a desert driving game for the browser and iPhone</title>
+<meta name="description" content="Ruggine is a 3D driving game in a desert that used to be sea: eight scrap-built vehicles to find, a weapon on each, sea beasts that come out at night. Free in the browser on phone and PC; iPhone app coming.">
+<meta name="theme-color" content="#1a110b">
+<link rel="canonical" href="https://theyellowapps.com/ruggine.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="256x256" href="/img/the-yellow-apps.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theyellowapps.com/ruggine.html">
+<meta property="og:title" content="Ruggine — a desert driving game">
+<meta property="og:description" content="Eight vehicles built from scrap, a weapon on each, and the beasts of the old sea bed. Free in the browser, nothing to install.">
+<meta property="og:image" content="https://theyellowapps.com/img/ruggine-art.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="The Yellow Apps">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:alt" content="A scrap-built car on the dunes at sunset under the arched body of a giant sea beast">
+<link rel="apple-touch-icon" href="https://theyellowapps.com/img/the-yellow-apps.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+<style>
+/* Ruggine's own colours, from the game's pages */
+.root.rg{--y:#f08a25;--ink:#ead9b8;--bg:#1a110b;--card:#241812;--stage:#2c1d14;--line:#4a2f20;--mute:#b9a684;background:var(--bg);color:var(--ink)}
+body{background:#1a110b}
+.rg .nav{background:rgba(26,17,11,.92);border-color:var(--line)}
+.rg .brand span{color:#fff1d2}
+.rg .mailnav{background:#b0531f;color:#fff}
+.rg h1,.rg h2,.rg h3{color:#fff1d2}
+.rg .h1{text-transform:uppercase;letter-spacing:.01em}
+.rg .h1 .grad,.rg .grad{background:linear-gradient(#ffd25e,#f08a25 58%,#b8431a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rg .pill{border-color:#7c4127;color:#f0c27a}
+.rg .pill.new{background:#2c1d14;border-color:#7c4127}
+.rg .pill .dot,.rg .eyebrow .dot{background:#f08a25}
+.rg .app-id img{border-radius:22px;box-shadow:0 18px 34px -18px rgba(0,0,0,.8)}
+.btn-rust{background:#b0531f;color:#fff;border-radius:0;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px))}
+.btn-rust:hover{background:#c4622d;color:#fff}
+.btn-rust-o{border:1.5px solid #7c4127;color:#f0c27a;border-radius:0;background:transparent}
+.btn-rust-o:hover{border-color:#f0a850;color:#ffd08a;background:transparent}
+.art{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.art img{display:block;width:100%;height:auto}
+.art .sticker{position:absolute;left:18px;bottom:18px;background:#b0531f;color:#fff;padding:8px 14px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.world{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.world p{color:var(--mute);font-size:19px;line-height:1.6;margin:0 0 16px}
+.world p b{color:#fff1d2;font-weight:600}
+.garage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.veh{background:linear-gradient(#2c1d14,#1f140e);border:1px solid var(--line);border-radius:22px;padding:14px 16px 18px;display:flex;flex-direction:column;gap:4px}
+.veh img{width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;margin-bottom:4px}
+.veh b{font-size:20px;color:#fff1d2;font-weight:800;font-stretch:112%;text-transform:uppercase;letter-spacing:.02em}
+.veh span{color:var(--mute);font-size:15px;line-height:1.45}
+.veh .w{color:#f0c27a;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.veh.start{border-color:#b0531f}
+.rg .feat{background:var(--card);border:1px solid var(--line)}
+.rg .feat.y{background:#3a2216;border-color:#7c4127}
+.rg .feat p,.rg .feat .n{color:var(--mute)}
+.rg .feat.y p{color:#e3cba3}.rg .feat.y .n{color:#f0c27a}
+.rg .bigprice p{color:#e3cba3}
+.rg .h1{font-size:clamp(56px,8vw,112px)}
+.rg .chip{border-color:#7c4127;color:#f0c27a}
+.rg .note{background:#2c1d14;border:1px solid #7c4127}
+.rg .note p{color:var(--mute)}
+.rg .row p{color:var(--mute)}
+.rg .bigprice{background:#3a2216;border:1px solid #7c4127}
+.rg .bigprice .v{background:linear-gradient(#ffd25e,#f08a25 58%,#b8431a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rg .list li::before{background:#f08a25}
+.rg .faq details{border-color:var(--line)}
+.rg .faq .plus{border-color:#7c4127;color:#f0c27a}
+.rg a{color:#f0a850}
+.rg .btn,.rg .brand,.rg .nav .l{color:inherit}
+.rg .btn-rust{color:#fff}
+.keys{width:100%;border-collapse:collapse;font-size:16px}
+.keys th,.keys td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.keys th{color:#f0c27a;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.keys td:first-child{color:#fff1d2;font-weight:600;width:22%}
+.keys td{color:var(--mute)}
+@media (max-width:900px){.world{grid-template-columns:minmax(0,1fr);gap:8px}.garage{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{font-size:14px}.keys td:first-child{width:30%}}
+</style>
+</head>
+<body>
+<div class="root rg motion-on">
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+<div class="wrap nav-in">
+<a class="brand" href="/"><img src="/img/the-yellow-apps.png" alt="" width="44" height="44"><span>The Yellow Apps</span></a>
+<nav class="links" aria-label="Main">
+<a class="l" href="/#apps">Apps</a>
+<a class="l" href="#inside">What's inside</a>
+<a class="l" href="#garage">Garage</a>
+<a class="l" href="#faq">Help</a>
+<a class="mailnav mono" href="mailto:help@theyellowapps.com?subject=Ruggine">help@theyellowapps.com</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<p class="crumb mono"><a href="/">The Yellow Apps</a> / Ruggine</p>
+<div class="app-id">
+<img src="img/ruggine.png" alt="Ruggine icon" width="88" height="88">
+<span class="pill new mono"><span class="dot"></span>Play in the browser · App Store soon</span>
+</div>
+<h1 class="display h1"><span class="grad">Ruggine</span></h1>
+<p class="tag fade">Drive, fight and stay alive in a desert that used to be sea.</p>
+<p class="lede fade">A 3D driving game in four by four kilometres of open desert. Eight vehicles built from scrap, a weapon bolted to each, and the beasts of the old sea bed that come out at night — they are afraid of fire. It runs in the browser on phone and PC, with nothing to install.</p>
+<div class="ctas fade2">
+<a class="btn btn-rust" href="https://wittox.github.io/Mad_max_game/">Play in the browser</a>
+<a class="btn btn-rust-o" href="#inside">What's inside</a>
+</div>
+<p class="facts mono fade2">Phone &amp; PC · free · no ads · no account</p>
+</div>
+<div class="art fade2">
+<img src="img/ruggine-art.jpg" alt="A scrap-built car on the dunes at sunset, under the arched body of a giant sea beast" width="960" height="960">
+<span class="sticker mono">20 languages</span>
+</div>
+</div>
+</section>
+
+<section class="sec" id="inside" style="padding-top:40px">
+<div class="wrap">
+<div class="world rv">
+<div>
+<p class="eyebrow mono"><span class="dot"></span>The world</p>
+<h2 class="display h2">Once,<br>there was sea.</h2>
+</div>
+<div>
+<p>All that is left is dunes, salt and a ship run aground. <b>No more factories, no more power</b>: people live with the technology that survived, the kind you fix with a hammer.</p>
+<p>Every vehicle is made from the parts of other machines and from whatever was lying where it stands. You start with the old Ruggine; the other seven are out there. <b>Where a column of red smoke rises, there is a vehicle to find</b>: get close, by car or on foot, and it is yours.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="garage" style="padding-top:40px">
+<div class="wrap">
+<div class="sec-head rv">
+<div>
+<p class="eyebrow mono"><span class="dot"></span>The garage</p>
+<h2 class="display h2">Eight vehicles,<br>eight weapons.</h2>
+</div>
+<p class="sub">One weapon per vehicle, built from what was at hand. The aim locks on to the beast in front; the weapon heats up and now and then needs to cool down.</p>
+</div>
+<div class="garage">
+<div class="veh start rv"><img src="img/ruggine/ruggine.webp" alt="Ruggine, a rusty sedan" width="400" height="250" loading="lazy"><b>Ruggine</b><span>The old car you start with.</span><span class="w mono">Truck crossbow · fires rebar</span></div>
+<div class="veh rv"><img src="img/ruggine/toro.webp" alt="Snowplough" width="400" height="250" loading="lazy"><b>Spazzaneve</b><span>A snowplough where snow never fell.</span><span class="w mono">Salt spreader · fires nails</span></div>
+<div class="veh rv"><img src="img/ruggine/ariete.webp" alt="Ariete, an armoured van" width="400" height="250" loading="lazy"><b>Ariete</b><span>A cash van shut with a bank-vault door.</span><span class="w mono">Pile-driver hammer</span></div>
+<div class="veh rv"><img src="img/ruggine/stambecco.webp" alt="Trampoli, a small car on stilts" width="400" height="250" loading="lazy"><b>Trampoli</b><span>A small car on stilts with a dish of mirrors.</span><span class="w mono">Mirrors that focus the sun</span></div>
+<div class="veh rv"><img src="img/ruggine/scorpione.webp" alt="Scorpione, a buggy with a crane arm" width="400" height="250" loading="lazy"><b>Scorpione</b><span>A buggy with a crane arm.</span><span class="w mono">The ship's harpoon</span></div>
+<div class="veh rv"><img src="img/ruggine/mammut.webp" alt="Mammut, a mining truck with a bus cab" width="400" height="250" loading="lazy"><b>Mammut</b><span>A mining truck with the cab of a bus.</span><span class="w mono">Barrel launcher</span></div>
+<div class="veh rv"><img src="img/ruggine/cerasta.webp" alt="Scheggia, a record car made from a fuselage" width="400" height="250" loading="lazy"><b>Scheggia</b><span>A record car made from an aircraft fuselage.</span><span class="w mono">Turbine kerosene · flames</span></div>
+<div class="veh rv"><img src="img/ruggine/moto.webp" alt="Calabrone, the patrol motorbike" width="400" height="250" loading="lazy"><b>Calabrone</b><span>The old highway patrol bike. It leans, wheelies and stays up on its own.</span><span class="w mono">Patrol shotgun</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+<div class="wrap">
+<div class="sec-head rv">
+<div>
+<p class="eyebrow mono"><span class="dot"></span>The beasts</p>
+<h2 class="display h2">When the sea dried,<br>not all of it died.</h2>
+</div>
+<p class="sub">Few by day, many by night. Shoot them, or run them over: the faster and heavier the vehicle, the more it hurts.</p>
+</div>
+<div class="feats">
+<article class="feat y rv"><span class="n mono">01</span><h3>Giant hermit crabs</h3><p>Instead of a shell they carry the wreck of a car. Standing still they look like scrap by the road; they get up when you pass close.</p></article>
+<article class="feat rv"><span class="n mono">02</span><h3>Sea fleas</h3><p>As big as dogs, in swarms. They jump on the vehicle and bite: shake them off with sharp turns, hard braking and bumps.</p></article>
+<article class="feat rv"><span class="n mono">03</span><h3>Moray eels</h3><p>They swim under the dunes: you see the wave of sand racing, then they leap out.</p></article>
+<article class="feat rv"><span class="n mono">04</span><h3>The Mother</h3><p>Forty-six metres long, in the great sea of dunes to the north-east.</p></article>
+<article class="feat rv"><span class="n mono">05</span><h3>Fire keeps you safe</h3><p>Near a campfire or a burning barrel you are safe, and there your health and your vehicle mend. At zero you don't die: you start again from the nearest fire.</p></article>
+<article class="feat rv"><span class="n mono">06</span><h3>Or switch them off</h3><p>If you just want to drive in peace, the beasts can be turned off in the settings.</p></article>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+<div class="wrap">
+<div class="sec-head rv">
+<div>
+<p class="eyebrow mono"><span class="dot"></span>How to play</p>
+<h2 class="display h2">Explore,<br>or take a level.</h2>
+</div>
+</div>
+<div class="rows">
+<div class="row rv"><h3>Explore</h3><p>Go wherever you like, look for the other seven vehicles and discover eleven places, among them a buried city, a dry dam, a refinery, an arena and a broken viaduct. Twelve ramps along the roads and on the salt lake are there for jumping.</p><div class="chips mono"><span class="chip">4 × 4 KM</span><span class="chip">11 PLACES</span><span class="chip">12 RAMPS</span></div></div>
+<div class="row rv"><h3>Levels</h3><p>Twenty-four short challenges in two groups. Road: gates to pass, barrels to knock down, a fragile load, a convoy to ram, an escape on the bike, the viaduct jump, a race. Beasts: target practice, a night watch by the fire, nests to burn, and the Mother. Beat the clock for one to three dice.</p><div class="chips mono"><span class="chip">24 LEVELS</span><span class="chip">ROAD</span><span class="chip">BEASTS</span></div></div>
+<div class="row rv"><h3>On foot</h3><p>Get out and walk, run and jump. On foot you carry four weapons: you start with a crossbow, and the other three wait in iron crates next to a fire.</p><div class="chips mono"><span class="chip">4 WEAPONS</span><span class="chip">2 DRIVERS</span></div></div>
+<div class="row rv"><h3>Day and night</h3><p>The moon, the stars, real headlights and fires that light up what is around them. They change on their own, or you pick one in the settings.</p><div class="chips mono"><span class="chip">DAY</span><span class="chip">NIGHT</span></div></div>
+<div class="row rv"><h3>The story</h3><p>The first time, a film of almost two minutes, shot with the game's own engine, tells how the desert came to be. Skip it, or watch it again from the settings.</p><div class="chips mono"><span class="chip">2 MIN FILM</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+<div class="wrap">
+<div class="sec-head rv">
+<div>
+<p class="eyebrow mono"><span class="dot"></span>Controls</p>
+<h2 class="display h2">Pedals on the right,<br>arrows on the left.</h2>
+</div>
+<p class="sub">On a phone, hold it sideways: if rotation is locked, the game turns itself.</p>
+</div>
+<div class="rv" style="overflow-x:auto">
+<table class="keys">
+<thead><tr><th>At the wheel</th><th>Phone</th><th>PC</th></tr></thead>
+<tbody>
+<tr><td>Steer</td><td>Two arrows, bottom left</td><td>← → or A D</td></tr>
+<tr><td>Accelerate</td><td>Tall, narrow pedal: the higher your finger, the harder you press</td><td>↑ or W</td></tr>
+<tr><td>Brake and reverse</td><td>Wide pedal; held when stopped, you reverse</td><td>↓ or S</td></tr>
+<tr><td>Fire</td><td>Round button above the throttle: slide your thumb past the top</td><td>Space or right mouse button</td></tr>
+<tr><td>Get out</td><td>The figure icon at the top</td><td>E</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="sec" id="price" style="padding-top:40px">
+<div class="wrap">
+<div class="sec-head rv">
+<div>
+<p class="eyebrow mono"><span class="dot"></span>Price</p>
+<h2 class="display h2">Free to play.</h2>
+</div>
+<p class="sub">In the browser now, on phone and PC. The iPhone app, full screen, offline and with vibration, is on its way to the App Store.</p>
+</div>
+<div class="price">
+<div class="bigprice rv">
+<span class="mono" style="font-size:12px;text-transform:uppercase;letter-spacing:.12em">Everything included</span>
+<span class="v">€0</span>
+<p>No purchases, no ads, no account. Your vehicles, levels and settings are saved on your device.</p>
+<a class="btn btn-rust" href="https://wittox.github.io/Mad_max_game/">Play in the browser</a>
+</div>
+<ul class="list rv">
+<li>All eight vehicles and all twenty-four levels</li>
+<li>Twenty languages, chosen the first time you play</li>
+<li>Quality, controls size and position in the settings</li>
+<li>No analytics, no tracking, no data collected</li>
+<li>iPhone app: iOS 16.4 or later</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:40px">
+<div class="wrap">
+<div class="sec-head rv">
+<div>
+<p class="eyebrow mono"><span class="dot"></span>Help</p>
+<h2 class="display h2">Common<br>problems.</h2>
+</div>
+<p class="sub">Something else, or an idea for the game? Write to <a href="mailto:help@theyellowapps.com?subject=Ruggine">help@theyellowapps.com</a>, and say which phone or computer you have and what you were doing.</p>
+</div>
+<div class="faq rv">
+<details><summary>The game doesn't start, or loading stops<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Close the app completely and open it again. The iPhone app needs iOS 16.4 or later. In the browser, reload the page.</p></div></details>
+<details><summary>It's slow, or the phone gets hot<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Open the settings (the sliders icon at the top right while you play) and set Quality to Low.</p></div></details>
+<details><summary>The arrows or pedals are hard to reach<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>In the settings you can change their size, distance from the edge, height and opacity. Reset controls puts them back.</p></div></details>
+<details><summary>The game is in the wrong language<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Tap the globe on the title screen, or Language in the settings.</p></div></details>
+<details><summary>I want to see the story again<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Open the settings, then Watch the story again.</p></div></details>
+<details><summary>My progress is gone<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Vehicles, levels and settings are saved only on your device: in the app, or in the browser you play in. Deleting the app, or clearing the site's data, deletes them too.</p></div></details>
+<details><summary>Does it collect any data?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>No: no account, no ads, no analytics, no tracking. The details are in the <a href="privacy/ruggine.html">privacy policy</a>.</p></div></details>
+<details><summary>Who makes it?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Vittorio Vesco, an independent developer in Turin, Italy, working under the name The Yellow Apps. Every vehicle, beast, texture and sound in the game is generated by its own code.</p></div></details>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="wrap foot">
+<span>© 2026 The Yellow Apps — Vittorio Vesco · Turin, Italy</span>
+<nav aria-label="Footer">
+<a href="/">All apps</a>
+<a href="privacy/ruggine.html">Privacy</a>
+<a href="/privacy/website.html">Website privacy</a>
+<a href="mailto:help@theyellowapps.com?subject=Ruggine">help@theyellowapps.com</a>
+</nav>
+</footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Ruggine",
+  "url":"https://theyellowapps.com/ruggine.html",
+  "image":"https://theyellowapps.com/img/ruggine.png",
+  "description":"A 3D driving game in a desert that used to be sea: eight scrap-built vehicles to find, a weapon on each, sea beasts that come out at night. Free in the browser on phone and PC; iPhone app coming.",
+  "gamePlatform":["Web browser","iPhone"],
+  "genre":["Driving","Action"],
+  "author":{"@type":"Person","name":"Vittorio Vesco"},
+  "publisher":{"@type":"Organization","@id":"https://theyellowapps.com/#org","name":"The Yellow Apps","url":"https://theyellowapps.com/"},
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Free, no purchases"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem","position": 1,"name": "The Yellow Apps","item": "https://theyellowapps.com/"},
+  {"@type": "ListItem","position": 2,"name": "Ruggine","item": "https://theyellowapps.com/ruggine.html"}
+ ]
+}
+</script>
+</body>
+</html>
