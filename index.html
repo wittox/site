@@ -105,6 +105,20 @@ a{color:#0B0B0B}a:hover{color:#5A4D00}
 .app-k .chip{border-color:#F3F0E4;color:#F3F0E4}
 .btn-ol{border:1.5px solid #F3F0E4;color:#F3F0E4}.btn-ol:hover{background:#F3F0E4;color:var(--ink)}
 .app-g{background:var(--stage);border:1px solid var(--line)}
+.app.app-t{grid-column:1/-1;background:#CFE8FF;color:#5B5470;border:5px solid #5B5470;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;padding:0;overflow:hidden;min-height:0;box-shadow:0 30px 60px -40px rgba(91,84,112,.5)}
+.app-t .t-body{padding:36px 0 36px 36px;display:flex;flex-direction:column;gap:20px}
+.app-t .status{color:#5B5470}.app-t .status .dot{background:#FFC9DE;box-shadow:0 0 0 1.5px #5B5470}
+.app-t h3 a{color:#5B5470}
+.app-t .pkg{color:#5B5470;opacity:.7}
+.app-t p.desc{color:#5B5470;margin:0}
+.app-t .chip{background:#FFF7EA;border-color:#5B5470;color:#5B5470}
+.app-t .chip:nth-child(2){background:#FFC9DE}.app-t .chip:nth-child(3){background:#C6ECDA}.app-t .chip:nth-child(4){background:#DCCBF7}
+.app-t .icon{border-radius:18px;box-shadow:0 0 0 3px #5B5470}
+.t-shot{padding:24px 24px 24px 0}
+.t-shot img{display:block;width:100%;height:auto;border-radius:22px;border:4px solid #5B5470;background:#FFF7EA}
+.btn-pastel{background:#5B5470;color:#FFF7EA;border-radius:999px}.btn-pastel:hover{background:#FFC9DE;color:#5B5470}
+.btn-pastel-o{border:2px solid #5B5470;color:#5B5470;border-radius:999px;background:#FFF7EA}.btn-pastel-o:hover{background:#FFC9DE}
+@media (max-width:900px){.app.app-t{grid-template-columns:minmax(0,1fr);gap:0}.app-t .t-body{padding:24px}.t-shot{padding:24px 24px 0;order:-1}}
 .app.app-r{grid-column:1/-1;background:#1a110b;color:#ead9b8;border:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:stretch;padding:0;overflow:hidden;min-height:0}
 .app-r .r-body{padding:40px;display:flex;flex-direction:column;gap:20px}
 .app-r .status{color:#f0c27a}.app-r .status .dot{background:#f08a25}
@@ -170,8 +184,8 @@ a{color:#0B0B0B}a:hover{color:#5A4D00}
 .pin{width:14px;height:14px;border-radius:50%;background:var(--y);box-shadow:0 0 0 2px var(--ink);margin-top:6px;position:relative}
 .pin::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--ink);opacity:0}
 .duo{display:flex;gap:0;justify-content:center}
-.duo img+img{margin-left:-22px}
-.duo img{width:72px;height:72px;border-radius:20px;box-shadow:0 14px 26px -14px rgba(90,77,0,.5);display:block}
+.duo img+img{margin-left:-24px}
+.duo img{width:64px;height:64px;border-radius:20px;box-shadow:0 14px 26px -14px rgba(90,77,0,.5);display:block}
 .duo img:nth-child(2){transform:rotate(6deg) translateY(6px)}
 .duo img:nth-child(3){transform:rotate(-5deg) translateY(-2px)}
 .mlink{color:var(--mute);text-decoration:none}.mlink:hover{color:var(--ink);text-decoration:underline}
@@ -347,7 +361,7 @@ a{color:#0B0B0B}a:hover{color:#5A4D00}
 <section class="sec" id="apps">
 <div class="wrap">
 <div class="sec-head rv">
-<h2 class="display h2">Five apps.<br>One of them a game.</h2>
+<h2 class="display h2">Six apps.<br>Two of them games.</h2>
 <p class="sub">Built and maintained by one person. Each does a single job and stops there.</p>
 </div>
 <div class="apps">
@@ -450,6 +464,29 @@ a{color:#0B0B0B}a:hover{color:#5A4D00}
 </div>
 <div class="r-art" role="img" aria-label="A scrap-built car crossing the dunes at sunset under the arched body of a giant sea beast"></div>
 </article>
+
+<article class="app app-t rv">
+<div class="t-body">
+<div class="app-head">
+<img class="icon" src="img/animal-town.png" width="72" height="72" alt="Animal Town icon">
+<div>
+<p class="status mono"><span class="dot"></span>New · Coming to the App Store</p>
+<h3><a class="tlink" href="https://theyellowapps.com/animal-town.html">Animal Town</a></h3>
+<p class="pkg mono">A game for children · iPhone &amp; iPad</p>
+</div>
+</div>
+<p class="desc">A dollhouse in a pastel town. Create your character, decorate your house room by room, adopt a pet and stroll from the ice cream shop to the park. No points, no timers, no game over: just play.</p>
+<div class="chips mono">
+<span class="chip">6 HOUSES</span><span class="chip">6 PETS</span><span class="chip">SECRET ROOMS</span><span class="chip">56 LANGUAGES</span>
+</div>
+<p class="fact">No ads, no account, no data collected. Works offline.</p>
+<div class="app-foot">
+<a class="btn btn-pastel" href="https://theyellowapps.com/animal-town.html">What's inside</a>
+<a class="btn btn-pastel-o" href="https://wittox.github.io/animal-town/">Play in the browser</a>
+</div>
+</div>
+<div class="t-shot"><img src="img/animal-town-gelateria.jpg" alt="Inside the ice cream shop in Animal Town" width="1434" height="660" loading="lazy"></div>
+</article>
 </div>
 </div>
 </section>
@@ -466,7 +503,7 @@ a{color:#0B0B0B}a:hover{color:#5A4D00}
 <div class="feats">
 <article class="feat rv">
 <div class="stage" aria-hidden="true">
-<div class="stats"><p><b>1</b><span class="mono">developer</span></p><p><b>5</b><span class="mono">apps</span></p><p class="z"><b>0</b><span class="mono">adverts</span></p></div>
+<div class="stats"><p><b>1</b><span class="mono">developer</span></p><p><b>6</b><span class="mono">apps</span></p><p class="z"><b>0</b><span class="mono">adverts</span></p></div>
 </div>
 <span class="n mono">01</span>
 <h3>Small on purpose</h3>
@@ -492,11 +529,12 @@ a{color:#0B0B0B}a:hover{color:#5A4D00}
 <img src="img/clean-em-all.png" width="80" height="80" alt="">
 <img src="img/greet-em-all.png" width="80" height="80" alt="">
 <img src="img/ruggine.png" width="80" height="80" alt="">
+<img src="img/animal-town.png" width="80" height="80" alt="">
 </div>
 </div>
 <span class="n mono">03</span>
 <h3>The 'Em All family</h3>
-<p>Each app takes one kind of job and handles all of it. Same rules, same care. Four with the same name at the end, and one game.</p>
+<p>Each app takes one kind of job and handles all of it. Same rules, same care. Four with the same name at the end, and two games.</p>
 </article>
 </div>
 <div class="paper rv">
@@ -541,6 +579,7 @@ a{color:#0B0B0B}a:hover{color:#5A4D00}
 <a href="https://theyellowapps.com/convert-em-all.html">Convert 'Em All</a>
 <a href="https://theyellowapps.com/podcast-em-all.html">Podcast 'Em All</a>
 <a href="https://wittox.github.io/Mad_max_game/">Ruggine</a>
+<a href="https://theyellowapps.com/animal-town.html">Animal Town</a>
 <a href="https://theyellowapps.com/clean-em-all.html">Clean 'Em All</a>
 <a href="https://theyellowapps.com/greet-em-all.html">Greet 'Em All</a>
 <a href="https://theyellowapps.com/changelog.html">Changelog</a>
@@ -618,6 +657,12 @@ a{color:#0B0B0B}a:hover{color:#5A4D00}
       "position": 5,
       "url": "https://wittox.github.io/Mad_max_game/",
       "name": "Ruggine"
+     },
+     {
+      "@type": "ListItem",
+      "position": 6,
+      "url": "https://theyellowapps.com/animal-town.html",
+      "name": "Animal Town"
      }
    ]
   }

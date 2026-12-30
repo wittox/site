@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animal Town — a dollhouse town for iPhone and iPad</title>
+<meta name="description" content="Animal Town is a dollhouse in a pastel town for iPhone and iPad: create your character, decorate up to six houses, adopt a pet and explore the shops. No ads, no account, works offline.">
+<meta name="theme-color" content="#CFE8FF">
+<link rel="canonical" href="https://theyellowapps.com/animal-town.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="256x256" href="/img/the-yellow-apps.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theyellowapps.com/animal-town.html">
+<meta property="og:title" content="Animal Town — a dollhouse town for iPhone and iPad">
+<meta property="og:description" content="A pastel town to explore: homes to decorate, shops to visit, pets to adopt and lots of secrets. No ads, and it works offline.">
+<meta property="og:image" content="https://theyellowapps.com/img/animal-town-citta.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="The Yellow Apps">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:alt" content="A pastel town square in Animal Town, with a fountain, a pizzeria and a character waving">
+<link rel="apple-touch-icon" href="https://theyellowapps.com/img/the-yellow-apps.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+<style>
+/* Animal Town's own palette (src/palette.ts): azzurro, rosa, cipria, lilla, menta, pesca, crema, prugna */
+.root.at{--y:#FFC9DE;--ink:#5B5470;--bg:#FFF7EA;--card:#FFFDF8;--stage:#FFE3EE;--line:#E7DCF5;--mute:#7A7290;background:var(--bg);color:var(--ink)}
+body{background:#FFF7EA}
+.btn-k{background:var(--ink);color:#FFF7EA}.btn-k:hover{background:#4A4460;color:#FFF7EA}
+.app-id img{border-radius:22px;box-shadow:0 18px 34px -18px rgba(91,84,112,.55)}
+.frame{position:relative;background:#CFE8FF;border:5px solid var(--ink);border-radius:32px;padding:12px;box-shadow:0 30px 60px -36px rgba(91,84,112,.5)}
+.frame img{display:block;width:100%;height:auto;border-radius:20px}
+.frame .sticker{position:absolute;right:-14px;top:-18px;background:#C6ECDA;border:3px solid var(--ink);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transform:rotate(6deg)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,46%);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
+.strip figure{margin:0;scroll-snap-align:start;background:#CFE8FF;border:4px solid var(--ink);border-radius:26px;padding:8px}
+.strip img{display:block;width:100%;height:auto;border-radius:18px}
+.strip figcaption{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 8px 4px}
+.feat.y{background:#FFC9DE}
+.feat.m{background:#C6ECDA}
+.feat.l{background:#DCCBF7}
+.feat.p{background:#FFD8BF}
+.feats4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.feats4 .feat ul{margin:12px 0 0;padding-left:20px}
+.feats4 .feat li{margin:6px 0}
+.unlocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.unlock{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.unlock b{font-size:20px}
+.unlock .pr{font-size:26px;font-weight:850;font-stretch:115%}
+.unlock span{color:var(--mute);font-size:15px}
+.note-k{background:#DCCBF7}
+@media (max-width:900px){.feats4,.unlocks{grid-template-columns:minmax(0,1fr)}.strip{grid-auto-columns:86%}.frame .sticker{right:-6px}}
+</style>
+</head>
+<body>
+<div class="root at motion-on">
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+<div class="wrap nav-in">
+<a class="brand" href="/"><img src="/img/the-yellow-apps.png" alt="" width="44" height="44"><span>The Yellow Apps</span></a>
+<nav class="links" aria-label="Main">
+<a class="l" href="/#apps">Apps</a>
+<a class="l" href="#inside">What's inside</a>
+<a class="l" href="#price">Price</a>
+<a class="l" href="#faq">Help</a>
+<a class="mailnav mono" href="mailto:help@theyellowapps.com">help@theyellowapps.com</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<p class="crumb mono"><a href="/">The Yellow Apps</a> / Animal Town</p>
+<div class="app-id">
+<img src="img/animal-town.png" alt="Animal Town icon" width="88" height="88">
+<span class="pill new mono"><span class="dot"></span>Coming to the App Store</span>
+</div>
+<h1 class="display h1">Animal <span class="hl">Town</span></h1>
+<p class="tag fade">A dollhouse town to explore.</p>
+<p class="lede fade">Animal Town is a dollhouse in a pastel town. Create your character, pick a house and decorate it the way you like, adopt a pet and stroll down the street, from the shops to the park. No points, no timers, no game over: just play.</p>
+<div class="ctas fade2">
+<a class="btn btn-k" href="#inside">What's inside</a>
+<a class="btn btn-o" href="https://wittox.github.io/animal-town/">Play in the browser</a>
+</div>
+<p class="facts mono fade2">iPhone &amp; iPad · no ads · no account · works offline</p>
+</div>
+<div class="frame fade2">
+<img src="img/animal-town-citta.jpg" alt="The town square in Animal Town: a pink house, a fountain, a pizzeria and a character waving" width="1434" height="660">
+<span class="sticker mono">56 languages</span>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+<div class="wrap">
+<div class="strip rv" aria-label="Screenshots">
+<figure><img src="img/animal-town-gelateria.jpg" alt="Inside the ice cream shop, with two characters and a counter of cones" width="1434" height="660" loading="lazy"><figcaption class="mono">The ice cream shop</figcaption></figure>
+<figure><img src="img/animal-town-quartiere.jpg" alt="The district, with the sushi bar, burger diner and flower shop" width="1434" height="660" loading="lazy"><figcaption class="mono">The district</figcaption></figure>
+<figure><img src="img/animal-town-centro.jpg" alt="The shopping mall with its elevator" width="1434" height="660" loading="lazy"><figcaption class="mono">The shopping mall</figcaption></figure>
+<figure><img src="img/animal-town-discoteca.jpg" alt="The hidden disco" width="1434" height="660" loading="lazy"><figcaption class="mono">The hidden disco</figcaption></figure>
+<figure><img src="img/animal-town-negozio.jpg" alt="The in-game shop" width="1434" height="660" loading="lazy"><figcaption class="mono">The shop</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="sec" id="inside" style="padding-top:40px">
+<div class="wrap">
+<div class="sec-head rv">
+<h2 class="display h2">A whole town<br>to play house in.</h2>
+<p class="sub">Everything is drawn in soft pastel colours, and every house hides a secret room.</p>
+</div>
+<div class="feats4">
+<article class="feat y rv"><span class="n mono">01</span><h3>Create and decorate</h3><ul>
+<li>Your own character: hair, eyes, clothes, hats and lots of details</li>
+<li>Up to six houses to decorate room by room, with wallpapers and floors</li>
+<li>A pet for every house: cat, dog, bunny, fox, frog or bear, with themed furniture</li>
+<li>More characters for your family and friends</li></ul></article>
+<article class="feat m rv"><span class="n mono">02</span><h3>Explore the town</h3><ul>
+<li>Ice cream shop, pizzeria, bakery, greengrocer and stationery shop, with chatty shopkeepers</li>
+<li>Eat, cook and play in the park on the swing, the slide and by the pond</li>
+<li>Day and night, seasons, rain and snow</li>
+<li>Secret rooms hidden in every house: find them all!</li></ul></article>
+<article class="feat l rv"><span class="n mono">03</span><h3>To unlock</h3><ul>
+<li>The district: sushi bar, burger diner, flower shop with a secret garden, and a shopping mall with an elevator, a cinema and a hidden disco</li>
+<li>Three special houses: treehouse, windmill and lighthouse, each with its own secret</li>
+<li>Each is a one-time purchase, with a question for grown-ups first</li></ul></article>
+<article class="feat p rv"><span class="n mono">04</span><h3>For little ones</h3><ul>
+<li>No points, no timers, no game over: just play</li>
+<li>No ads, no account, no data collected</li>
+<li>Works without internet</li>
+<li>In 56 languages</li></ul></article>
+</div>
+<div class="note note-k rv">
+<h3>Made for children, kept that way</h3>
+<p>Animal Town never connects to the internet and collects nothing. Purchases go through Apple's App Store, and before each one the game asks a question only grown-ups can answer. A photo of your house goes to the Photos app or the share sheet only when you ask.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="price" style="padding-top:40px">
+<div class="wrap">
+<div class="sec-head rv">
+<div>
+<p class="eyebrow mono"><span class="dot"></span>Price</p>
+<h2 class="display h2">Free to play.<br>Four extras, once.</h2>
+</div>
+<p class="sub">The town, the shops, the park and the houses are free. These can be added, each paid once and shared with your family through Family Sharing.</p>
+</div>
+<div class="unlocks">
+<div class="unlock rv"><span class="mono">Extra</span><b>The district</b><span>Sushi, burgers, flowers and the shopping mall.</span><span class="pr">€2.99</span></div>
+<div class="unlock rv"><span class="mono">House</span><b>Treehouse</b><span>A house up in a tree, with a secret nest.</span><span class="pr">€0.99</span></div>
+<div class="unlock rv"><span class="mono">House</span><b>Windmill</b><span>A windmill to decorate, with a secret burrow.</span><span class="pr">€0.99</span></div>
+<div class="unlock rv"><span class="mono">House</span><b>Lighthouse</b><span>A striped lighthouse by the sea, with a secret cave.</span><span class="pr">€0.99</span></div>
+</div>
+<p class="facts mono" style="margin-top:24px">Prices in euro; the App Store shows the equivalent in your currency. No subscription, no ads.</p>
+</div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:40px">
+<div class="wrap">
+<div class="sec-head rv">
+<div>
+<p class="eyebrow mono"><span class="dot"></span>Help</p>
+<h2 class="display h2">Questions<br>and answers.</h2>
+</div>
+<p class="sub">Something else? Write to <a href="mailto:help@theyellowapps.com">help@theyellowapps.com</a>: a person reads every message.</p>
+</div>
+<div class="faq rv">
+<details><summary>I changed phone: how do I get my purchases back?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Open the shop in the game (the pink bag in the menu) and tap the button with the circular arrow, at the bottom left. Purchases come back on every iPhone and iPad signed in with the same Apple Account, and with Family Sharing on, for the rest of the family too.</p></div></details>
+<details><summary>Where are the district and the houses to unlock?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>At the end of the street, past the park.</p></div></details>
+<details><summary>Can my child buy something by mistake?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Before every purchase the game asks a question meant for grown-ups, and then the App Store asks for its own confirmation. You can also turn off in-app purchases in Screen Time.</p></div></details>
+<details><summary>Does it need the internet?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>No. The game works offline and saves everything on the device. Only purchases, and restoring them, go through the App Store.</p></div></details>
+<details><summary>Does it collect any data?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>None: no account, no ads, no analytics, no tracking. The details are in the <a href="privacy/animal-town.html">privacy policy</a>.</p></div></details>
+<details><summary>Which devices does it run on?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>iPhone and iPad with iOS 16.4 or later, in landscape. It is also playable in a browser, at <a href="https://wittox.github.io/animal-town/">wittox.github.io/animal-town</a>.</p></div></details>
+<details><summary>Who makes it?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Vittorio Vesco, an independent developer in Turin, Italy, working under the name The Yellow Apps. Every drawing in the game is made in code.</p></div></details>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="wrap foot">
+<span>© 2026 The Yellow Apps — Vittorio Vesco · Turin, Italy</span>
+<nav aria-label="Footer">
+<a href="/">All apps</a>
+<a href="privacy/animal-town.html">Privacy</a>
+<a href="/privacy/website.html">Website privacy</a>
+<a href="mailto:help@theyellowapps.com">help@theyellowapps.com</a>
+</nav>
+</footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Animal Town",
+  "url":"https://theyellowapps.com/animal-town.html",
+  "image":"https://theyellowapps.com/img/animal-town.png",
+  "description":"A dollhouse in a pastel town for iPhone and iPad: create a character, decorate up to six houses, adopt a pet and explore the shops. No ads, no account, works offline.",
+  "gamePlatform":["iPhone","iPad","Web browser"],
+  "operatingSystem":"iOS 16.4+",
+  "applicationCategory":"GameApplication",
+  "author":{"@type":"Person","name":"Vittorio Vesco"},
+  "publisher":{"@type":"Organization","@id":"https://theyellowapps.com/#org","name":"The Yellow Apps","url":"https://theyellowapps.com/"},
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Free, with four optional one-time in-app purchases"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem","position": 1,"name": "The Yellow Apps","item": "https://theyellowapps.com/"},
+  {"@type": "ListItem","position": 2,"name": "Animal Town","item": "https://theyellowapps.com/animal-town.html"}
+ ]
+}
+</script>
+</body>
+</html>
