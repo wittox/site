@@ -100,7 +100,7 @@ Google Play developer page: https://play.google.com/store/apps/dev?id=5333545298
 
 ### Greet 'Em All
 - Page: https://theyellowapps.com/greet-em-all.html
-- Status: coming soon to Google Play (not yet public, October 2026).
+- Status: published on Google Play. https://play.google.com/store/apps/details?id=com.greetemall.app
 - Package: com.greetemall.app
 - Platform: Android 8.0 and newer
 - What it is: alerts the user when an ESA Sentinel-2 satellite is about to
