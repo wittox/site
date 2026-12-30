@@ -75,6 +75,14 @@ body{background:#1a110b}
 .keys th{color:#f0c27a;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
 .keys td:first-child{color:#fff1d2;font-weight:600;width:22%}
 .keys td{color:var(--mute)}
+/* square, chamfered boxes like the game's buttons */
+.rg{--cut:18px}
+.rg .art,.rg .veh,.rg .feat,.rg .note,.rg .bigprice{border-radius:0;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.rg .art{--cut:26px}
+.rg .pill,.rg .chip,.rg .faq .plus,.rg .dot,.rg .list li::before,.rg .app-id img{border-radius:0}
+.rg .mailnav{border-radius:0;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.rg .btn{border-radius:0}
+.rg .app-id img{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 @media (max-width:900px){.world{grid-template-columns:minmax(0,1fr);gap:8px}.garage{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{font-size:14px}.keys td:first-child{width:30%}}
 </style>
 </head>
